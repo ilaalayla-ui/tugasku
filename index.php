@@ -1,7 +1,19 @@
 <?php
 session_start();
-$cfgPath = '/app/config/config-rahasia.json';
-$cfg = file_exists($cfgPath) ? json_decode(file_get_contents($cfgPath), true) : null;
+$cfgCandidates = [
+    '/app/config/config-rahasia.json',
+    '/etc/secrets/config-rahasia.json',
+    __DIR__ . '/config-rahasia.json',
+    'config-rahasia.json',
+];
+$cfgPath = null;
+foreach ($cfgCandidates as $candidate) {
+    if (is_readable($candidate)) {
+        $cfgPath = $candidate;
+        break;
+    }
+}
+$cfg = $cfgPath ? json_decode(file_get_contents($cfgPath), true) : null;
 $user = $cfg['admin_user'] ?? 'demo';
 $pass = $cfg['admin_pass'] ?? 'demo123';
 $dataFile = __DIR__ . '/data/tugas.json';
@@ -45,7 +57,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 <header><b>TugasKu</b><?php if (!empty($_SESSION['login'])): ?><span><?=$h($_SESSION['login'])?> | <a style="color:#fff" href="?aksi=keluar">Keluar</a></span><?php endif; ?></header>
 <main>
 <?php if (!$cfg): ?><p class="warn">Secret file belum terpasang di /app/config/config-rahasia.json (mode demo).</p>
-<?php else: ?><p class="warn">Mode: <?=$h($cfg['app_env'] ?? '-')?> | Secret file terpasang</p><?php endif; ?>
+<?php else: ?><p class="warn">Mode: <?=$h($cfg['app_env'] ?? '-')?> | Secret file terpasang (<?=$h(basename($cfgPath))?>)</p><?php endif; ?>
 
 <?php if (empty($_SESSION['login'])): ?>
   <h2>Masuk ke Akun</h2>
