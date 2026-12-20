@@ -41,6 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 usort($tugas, fn($a, $b) => strcmp($a['deadline'], $b['deadline']));
 $h = fn($s) => htmlspecialchars($s);
+
+// DEBUG: info diagnosa secret file
+$dbgSecret = '/etc/secrets/config-rahasia.json';
+$dbgApp = '/app/config/config-rahasia.json';
+$dbgEtc = is_readable($dbgSecret) ? 'bisa dibaca' : (file_exists($dbgSecret) ? 'ada tapi tidak bisa dibaca' : 'tidak ada');
+$dbgLink = is_readable($dbgApp) ? 'bisa dibaca' : (file_exists($dbgApp) || is_link($dbgApp) ? 'ada tapi tidak bisa dibaca' : 'tidak ada');
+$dbgJson = $cfgPath ? json_last_error_msg() : 'file tidak ditemukan';
+$dbgUser = function_exists('posix_getpwuid') ? (posix_getpwuid(posix_geteuid())['name'] ?? '-') : '-';
 ?>
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>TugasKu</title>
@@ -56,7 +64,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 </style></head><body>
 <header><b>TugasKu</b><?php if (!empty($_SESSION['login'])): ?><span><?=$h($_SESSION['login'])?> | <a style="color:#fff" href="?aksi=keluar">Keluar</a></span><?php endif; ?></header>
 <main>
-<?php if (!$cfg): ?><p class="warn">Secret file belum terpasang di /app/config/config-rahasia.json (mode demo).</p>
+<?php if (!$cfg): ?><p class="warn">Secret file belum terpasang di /app/config/config-rahasia.json (mode demo).<br>
+DEBUG: /etc/secrets = <?=$h($dbgEtc)?> | /app/config = <?=$h($dbgLink)?> | json = <?=$h($dbgJson)?> | user = <?=$h($dbgUser)?></p>
 <?php else: ?><p class="warn">Mode: <?=$h($cfg['app_env'] ?? '-')?> | Secret file terpasang (<?=$h(basename($cfgPath))?>)</p><?php endif; ?>
 
 <?php if (empty($_SESSION['login'])): ?>
