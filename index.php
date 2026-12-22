@@ -55,7 +55,7 @@ $dbgUser = function_exists('posix_getpwuid') ? (posix_getpwuid(posix_geteuid())[
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9}
-header{background:#1e40af;color:#fff;padding:14px 24px;display:flex;justify-content:space-between}
+header{background:#047857;color:#fff;padding:14px 24px;display:flex;justify-content:space-between}
 main{max-width:760px;margin:24px auto;background:#fff;padding:24px;border-radius:10px}
 input,button{padding:8px;margin:4px 0}
 button{background:#1e40af;color:#fff;border:0;border-radius:6px;cursor:pointer}
