@@ -77,7 +77,7 @@ DEBUG: /etc/secrets = <?=$h($dbgEtc)?> | /app/config = <?=$h($dbgLink)?> | json 
     <button>MASUK</button>
   </form>
 <?php else: ?>
-  <h2>Daftar Tugas (urut tanggal)</h2>
+  <h2>Daftar Tugas Kelompok 8</h2>
   <table><tr><th>Tugas</th><th>Mata Kuliah</th><th>Deadline</th><th>Status</th><th></th></tr>
   <?php foreach ($tugas as $i => $t): ?>
   <tr><td><?=$h($t['nama'])?></td><td><?=$h($t['mk'])?></td><td><?=$h($t['deadline'])?></td><td><?=$h($t['status'])?></td>
